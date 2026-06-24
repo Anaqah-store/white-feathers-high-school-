@@ -87,7 +87,6 @@
       radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
       linear-gradient(135deg, #0e1a14 0%, #1b4332 40%, #2d5a47 100%);
   }
-  /* Feather pattern background */
   .hero-pattern {
     position: absolute; inset: 0; opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cellipse cx='30' cy='30' rx='4' ry='20' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%23ffffff' stroke-width='0.5'/%3E%3C/svg%3E");
@@ -97,7 +96,7 @@
     position: relative; z-index: 2;
     max-width: 1200px; margin: 0 auto;
     padding: 80px 48px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center;
   }
   .hero-eyebrow {
     font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em;
@@ -145,25 +144,21 @@
   }
   .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
 
-  /* Hero visual – large feather illustration */
   .hero-visual {
     display: flex; justify-content: center; align-items: center;
     position: relative;
   }
-  .feather-large {
-    width: 320px; height: 420px;
-    position: relative;
-    animation: floatFeather 6s ease-in-out infinite;
-  }
-  @keyframes floatFeather {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-18px) rotate(2deg); }
+  .hero-banner-img {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    border: 2px solid var(--gold);
   }
   .hero-stats {
     margin-top: 48px;
     display: flex; gap: 40px;
   }
-  .stat { }
   .stat-num {
     font-family: 'Cormorant Garamond', serif;
     font-size: 2.4rem; font-weight: 600; color: var(--gold);
@@ -200,7 +195,7 @@
   .about {
     padding: 120px 48px;
     max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
   }
   .section-eyebrow {
     font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em;
@@ -243,6 +238,44 @@
     margin-bottom: 8px;
   }
   .card-text { font-size: 0.85rem; color: #5a6b63; line-height: 1.6; }
+
+  /* ─── GALLERY / EVENTS SECTION ─────────────────────── */
+  .gallery-section {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .gallery-item {
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(27,67,50,0.06);
+    border: 1px solid rgba(82,121,111,0.1);
+    transition: transform 0.3s ease;
+  }
+  .gallery-item:hover {
+    transform: translateY(-5px);
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-caption {
+    padding: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--forest);
+    text-align: center;
+    border-top: 1px solid rgba(82,121,111,0.08);
+  }
 
   /* ─── ACHIEVEMENTS ─────────────────────────────────── */
   .achievements {
@@ -359,6 +392,50 @@
     text-transform: uppercase; color: var(--sage);
   }
 
+  /* ─── NOTICE BOARD ───────────────────────────────── */
+  .notice-board {
+    padding: 100px 48px;
+    background: var(--white);
+  }
+  .notice-inner { max-width: 1200px; margin: 0 auto; }
+  .notice-header { margin-bottom: 48px; }
+  .notices-list { display: flex; flex-direction: column; gap: 0; }
+  .notice-item {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    gap: 24px; align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(82,121,111,0.12);
+    transition: background 0.15s;
+  }
+  .notice-item:last-child { border-bottom: none; }
+  .notice-date {
+    text-align: center;
+    background: var(--light); padding: 10px 8px; border-radius: 4px;
+  }
+  .notice-date-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--forest);
+    line-height: 1;
+  }
+  .notice-date-mon {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sage); margin-top: 2px;
+  }
+  .notice-title-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .notice-desc { font-size: 0.85rem; color: #6a7a72; }
+  .notice-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .badge-new { background: rgba(201,168,76,0.15); color: #9a7020; }
+  .badge-event { background: rgba(27,67,50,0.1); color: var(--forest); }
+  .badge-exam { background: rgba(180,50,50,0.1); color: #b43232; }
+
   /* ─── CONTACT ─────────────────────────────────────── */
   .contact {
     padding: 120px 48px;
@@ -397,7 +474,6 @@
   .contact-info-text {
     font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.5;
   }
-  /* Form */
   .contact-form { display: flex; flex-direction: column; gap: 16px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .form-group { display: flex; flex-direction: column; gap: 8px; }
@@ -465,56 +541,12 @@
     color: rgba(255,255,255,0.2);
   }
 
-  /* ─── NOTICE BOARD ───────────────────────────────── */
-  .notice-board {
-    padding: 100px 48px;
-    background: var(--white);
-  }
-  .notice-inner { max-width: 1200px; margin: 0 auto; }
-  .notice-header { margin-bottom: 48px; }
-  .notices-list { display: flex; flex-direction: column; gap: 0; }
-  .notice-item {
-    display: grid; grid-template-columns: 80px 1fr auto;
-    gap: 24px; align-items: center;
-    padding: 24px 0;
-    border-bottom: 1px solid rgba(82,121,111,0.12);
-    transition: background 0.15s;
-  }
-  .notice-item:last-child { border-bottom: none; }
-  .notice-date {
-    text-align: center;
-    background: var(--light); padding: 10px 8px; border-radius: 4px;
-  }
-  .notice-date-day {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem; font-weight: 700; color: var(--forest);
-    line-height: 1;
-  }
-  .notice-date-mon {
-    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--sage); margin-top: 2px;
-  }
-  .notice-title-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem; font-weight: 600; color: var(--forest);
-    margin-bottom: 4px;
-  }
-  .notice-desc { font-size: 0.85rem; color: #6a7a72; }
-  .notice-badge {
-    display: inline-block; padding: 4px 12px; border-radius: 20px;
-    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .badge-new { background: rgba(201,168,76,0.15); color: #9a7020; }
-  .badge-event { background: rgba(27,67,50,0.1); color: var(--forest); }
-  .badge-exam { background: rgba(180,50,50,0.1); color: #b43232; }
-
   /* ─── RESPONSIVE ─────────────────────────────────── */
   @media (max-width: 900px) {
     nav { padding: 0 24px; }
     .nav-links { display: none; }
     .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 48px 24px; }
-    .hero-visual { display: none; }
+    .hero-visual { margin-top: 20px; }
     .about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
     .achieve-grid { grid-template-columns: 1fr 1fr; }
     .programs-grid { grid-template-columns: 1fr; }
@@ -556,6 +588,7 @@
   </div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Life at School</a></li>
     <li><a href="#programs">Programmes</a></li>
     <li><a href="#notices">Notices</a></li>
     <li><a href="#contact" class="nav-cta">Admissions</a></li>
@@ -591,55 +624,8 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="feather-large">
-        <svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Large decorative feather -->
-          <defs>
-            <linearGradient id="fgold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e8c96a"/>
-              <stop offset="100%" stop-color="#a87828"/>
-            </linearGradient>
-            <linearGradient id="fwhite" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#d4e6d1" stop-opacity="0.6"/>
-            </linearGradient>
-          </defs>
-          <!-- Feather body left -->
-          <path d="M160 20 C80 80, 30 180, 50 340 C70 380, 110 400, 160 400" fill="url(#fwhite)" opacity="0.15"/>
-          <!-- Feather body right -->
-          <path d="M160 20 C240 80, 290 180, 270 340 C250 380, 210 400, 160 400" fill="url(#fgold)" opacity="0.12"/>
-          <!-- Center quill -->
-          <path d="M160 20 L160 400" stroke="url(#fgold)" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Barbs left -->
-          <path d="M160 60 C130 68, 100 75, 70 85" stroke="white" stroke-width="1" opacity="0.35"/>
-          <path d="M160 80 C128 90, 96 98, 65 112" stroke="white" stroke-width="1" opacity="0.35"/>
-          <path d="M160 100 C126 112, 92 122, 60 140" stroke="white" stroke-width="1" opacity="0.35"/>
-          <path d="M160 120 C124 134, 89 146, 58 168" stroke="white" stroke-width="1" opacity="0.35"/>
-          <path d="M160 140 C122 157, 86 172, 56 196" stroke="white" stroke-width="1" opacity="0.3"/>
-          <path d="M160 160 C120 180, 84 198, 55 224" stroke="white" stroke-width="1" opacity="0.28"/>
-          <path d="M160 180 C119 203, 83 224, 56 254" stroke="white" stroke-width="1" opacity="0.25"/>
-          <path d="M160 200 C118 227, 83 250, 59 282" stroke="white" stroke-width="1" opacity="0.22"/>
-          <path d="M160 220 C120 250, 88 275, 66 308" stroke="white" stroke-width="1" opacity="0.18"/>
-          <path d="M160 240 C122 274, 93 300, 75 334" stroke="white" stroke-width="1" opacity="0.15"/>
-          <path d="M160 260 C127 296, 101 322, 87 358" stroke="white" stroke-width="1" opacity="0.12"/>
-          <path d="M160 280 C133 316, 111 342, 100 378" stroke="white" stroke-width="1" opacity="0.1"/>
-          <!-- Barbs right -->
-          <path d="M160 60 C190 68, 220 75, 250 85" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
-          <path d="M160 80 C192 90, 224 98, 255 112" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
-          <path d="M160 100 C194 112, 228 122, 260 140" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
-          <path d="M160 120 C196 134, 231 146, 262 168" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
-          <path d="M160 140 C198 157, 234 172, 264 196" stroke="#c9a84c" stroke-width="1" opacity="0.45"/>
-          <path d="M160 160 C200 180, 236 198, 265 224" stroke="#c9a84c" stroke-width="1" opacity="0.4"/>
-          <path d="M160 180 C201 203, 237 224, 264 254" stroke="#c9a84c" stroke-width="1" opacity="0.35"/>
-          <path d="M160 200 C202 227, 237 250, 261 282" stroke="#c9a84c" stroke-width="1" opacity="0.3"/>
-          <path d="M160 220 C200 250, 232 275, 214 308" stroke="#c9a84c" stroke-width="1" opacity="0.25"/>
-          <path d="M160 240 C198 274, 227 300, 205 334" stroke="#c9a84c" stroke-width="1" opacity="0.2"/>
-          <!-- Glow -->
-          <ellipse cx="160" cy="210" rx="60" ry="120" fill="url(#fgold)" opacity="0.05"/>
-          <!-- Tip highlight -->
-          <circle cx="160" cy="22" r="4" fill="#e8c96a" opacity="0.8"/>
-        </svg>
-      </div>
+      <!-- PLACEHOLDER 1: HERO ADMISSIONS FLYER -->
+      <img src="image_bfec60.png" alt="White Feathers High School Admission Flyer" class="hero-banner-img"/>
     </div>
   </div>
 </section>
@@ -654,11 +640,6 @@
     <span class="marquee-item">100% SSC Results</span>
     <span class="marquee-item">Holistic Development</span>
     <span class="marquee-item">Excellence in Education</span>
-    <span class="marquee-item">State Board Recognised</span>
-    <span class="marquee-item">Govt. of Telangana</span>
-    <span class="marquee-item">Nursery to Class X</span>
-    <span class="marquee-item">100% SSC Results</span>
-    <span class="marquee-item">Holistic Development</span>
   </div>
 </div>
 
@@ -691,6 +672,50 @@
       <div class="card-icon">🏆</div>
       <div class="card-title">Proven Excellence</div>
       <p class="card-text">Consistent 100% pass rate in SSC exams with top scorers achieving up to 567 out of 600 marks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / EVENTS -->
+<section class="gallery-section" id="gallery">
+  <p class="section-eyebrow" style="text-align: center; justify-content: center;">Campus Chronicles</p>
+  <h2 class="section-title" style="text-align: center;">Life at White Feathers</h2>
+  
+  <div class="gallery-grid">
+    <!-- PLACEHOLDER 2: FRUIT DAY -->
+    <div class="gallery-item">
+      <img src="image_bfec02.jpg" alt="Fruit Day Celebration"/>
+      <div class="gallery-caption">Fruit Day Celebration</div>
+    </div>
+
+    <!-- PLACEHOLDER 3: ARMY/INDEPENDENCE DAY STAGE -->
+    <div class="gallery-item">
+      <img src="image_bfec1e.png" alt="Independence Day Celebration"/>
+      <div class="gallery-caption">Stage Performances & Events</div>
+    </div>
+
+    <!-- PLACEHOLDER 4: CHRISTMAS CELEBRATION -->
+    <div class="gallery-item">
+      <img src="image_bfec3a.png" alt="Christmas Event"/>
+      <div class="gallery-caption">Festival & Cultural Celebrations</div>
+    </div>
+
+    <!-- PLACEHOLDER 5: ROOFTOP EVENT / SPEECH -->
+    <div class="gallery-item">
+      <img src="image_bfec3e.png" alt="Student Presentation"/>
+      <div class="gallery-caption">Nurturing Confident Speakers</div>
+    </div>
+
+    <!-- PLACEHOLDER 6: COMPUTER LAB -->
+    <div class="gallery-item">
+      <img src="image_bfec57.png" alt="Computer Lab Infrastructure"/>
+      <div class="gallery-caption">Modern Computer Laboratory</div>
+    </div>
+
+    <!-- PLACEHOLDER 7: RANGOLI CREATION -->
+    <div class="gallery-item">
+      <img src="image_bfec5b.png" alt="Rangoli Activity"/>
+      <div class="gallery-caption">Art & Creative Competitions</div>
     </div>
   </div>
 </section>
@@ -780,21 +805,6 @@
         <div><div class="notice-title-text">SSC Results — 100% Pass Rate Achieved</div><div class="notice-desc">Congratulations to all Class X students. Top scorer: 567/600.</div></div>
         <span class="notice-badge badge-event">Results</span>
       </div>
-      <div class="notice-item">
-        <div class="notice-date"><div class="notice-date-day">01</div><div class="notice-date-mon">Jul</div></div>
-        <div><div class="notice-title-text">New Academic Year Begins</div><div class="notice-desc">School reopens for all classes on 1st July 2025. School hours: 8:00 AM to 4:00 PM.</div></div>
-        <span class="notice-badge badge-event">Event</span>
-      </div>
-      <div class="notice-item">
-        <div class="notice-date"><div class="notice-date-day">28</div><div class="notice-date-mon">Jun</div></div>
-        <div><div class="notice-title-text">Annual Sports Day & Prize Distribution</div><div class="notice-desc">Parents are invited to attend the Annual Sports Day celebration and prize ceremony.</div></div>
-        <span class="notice-badge badge-event">Event</span>
-      </div>
-      <div class="notice-item">
-        <div class="notice-date"><div class="notice-date-day">05</div><div class="notice-date-mon">Jul</div></div>
-        <div><div class="notice-title-text">Unit Test Schedule – Classes VI to X</div><div class="notice-desc">First unit tests for the new session will commence on 5th July. Timetable to follow.</div></div>
-        <span class="notice-badge badge-exam">Exam</span>
-      </div>
     </div>
   </div>
 </section>
@@ -821,20 +831,6 @@
             <div class="contact-info-text">089778 82545</div>
           </div>
         </div>
-        <div class="contact-item">
-          <div class="contact-icon">🕗</div>
-          <div>
-            <div class="contact-info-title">School Hours</div>
-            <div class="contact-info-text">Monday – Saturday: 8:00 AM – 4:00 PM<br/>Sunday: Closed</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">🎓</div>
-          <div>
-            <div class="contact-info-title">Affiliation</div>
-            <div class="contact-info-text">Recognised by the Government of Telangana<br/>State Board (SSC)</div>
-          </div>
-        </div>
       </div>
     </div>
     <div>
@@ -853,20 +849,6 @@
           <label class="form-label">Student's Name</label>
           <input class="form-input" type="text" placeholder="Child's full name"/>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Applying for Class</label>
-            <input class="form-input" type="text" placeholder="e.g. Class V"/>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email Address</label>
-            <input class="form-input" type="email" placeholder="you@email.com"/>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Message / Questions</label>
-          <textarea class="form-textarea" placeholder="Any questions about admissions, fees, or programmes…"></textarea>
-        </div>
         <button class="form-submit">Send Enquiry →</button>
       </div>
     </div>
@@ -877,12 +859,6 @@
 <footer>
   <div class="footer-top">
     <div class="footer-brand">White <span>Feathers</span> High School</div>
-    <ul class="footer-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#programs">Programmes</a></li>
-      <li><a href="#notices">Notices</a></li>
-      <li><a href="#contact">Admissions</a></li>
-    </ul>
   </div>
   <div class="footer-bottom">
     <div class="footer-copy">© 2025 White Feathers High School, Hyderabad. All rights reserved.</div>
